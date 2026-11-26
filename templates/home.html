@@ -1,0 +1,241 @@
+﻿{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="KaamSetu connects local workers with nearby work.">
+    <title>KaamSetu | {{ ui.hero_line1 }}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+<div class="top-strip">{{ ui.top_message }}</div>
+
+<header class="navbar">
+
+    <a href="/" class="brand">
+        <span class="brand-icon">K</span>
+        <span>KaamSetu<span class="brand-dot">.</span></span>
+    </a>
+
+    <nav>
+        <a href="#jobs">{{ ui.nav_find }}</a>
+        <a href="#how-it-works">{{ ui.nav_how }}</a>
+        <a href="#employers">{{ ui.nav_employers }}</a>
+    </nav>
+
+    <a class="nav-button" href="{% url 'language_select' %}">
+        🌐 {{ language_name }}
+    </a>
+
+</header>
+
+<main>
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            {{ ui.eyebrow }}
+        </div>
+
+        <h1>
+            {{ ui.hero_line1 }}<br>
+            <span>{{ ui.hero_line2 }}</span>
+        </h1>
+
+        <p class="hero-description">
+            {{ ui.hero_description }}
+        </p>
+
+        <div class="hero-actions">
+            <a href="#jobs" class="primary-button">
+                {{ ui.find_button }} ↗
+            </a>
+
+            <a href="#employers" class="secondary-button">
+                {{ ui.hire_button }}
+            </a>
+        </div>
+
+        <div class="hero-trust">
+            <span>{{ ui.trust_local }}</span>
+            <span>{{ ui.trust_wage }}</span>
+            <span>{{ ui.trust_easy }}</span>
+        </div>
+
+    </div>
+
+    <div class="hero-visual">
+
+        <div class="floating-label">
+            <span class="eyebrow-dot"></span>
+            {{ ui.preview_label }}
+        </div>
+
+        <div class="preview-card">
+
+            <div class="preview-heading">
+                <div>
+                    <span class="small-label">{{ ui.section_eyebrow }}</span>
+                    <h2>{{ ui.preview_title }}</h2>
+                </div>
+                <span class="demo-badge">{{ ui.demo }}</span>
+            </div>
+
+            <div class="location-box">
+                <span>📍</span>
+                <span>{{ ui.location }}</span>
+                <span class="location-distance">{{ ui.nearby }}</span>
+            </div>
+
+            {% for job in jobs %}
+            <div class="preview-job">
+
+                <div class="job-icon construction-icon">
+                    {% if forloop.counter == 1 %}🧱
+                    {% elif forloop.counter == 2 %}🏭
+                    {% else %}🎨{% endif %}
+                </div>
+
+                <div class="preview-job-info">
+                    <strong>{{ job.title }}</strong>
+                    <span>{{ job.location }} · {{ job.distance }}</span>
+                </div>
+
+                <div class="preview-wage">
+                    {{ job.wage }}
+                    <small>/ {{ job.period }}</small>
+                </div>
+
+            </div>
+            {% endfor %}
+
+            <div class="preview-footer">
+                {{ ui.demo }} · {{ ui.section_description }}
+            </div>
+
+        </div>
+    </div>
+
+</section>
+
+<section class="jobs-section" id="jobs">
+
+    <div class="section-heading">
+        <div>
+            <div class="eyebrow">{{ ui.section_eyebrow }}</div>
+            <h2>{{ ui.section_title }}</h2>
+            <p>{{ ui.section_description }}</p>
+        </div>
+
+        <span class="section-tag">{{ ui.location }}</span>
+    </div>
+
+    <div class="jobs-grid">
+
+        {% for job in jobs %}
+        <article class="job-card">
+
+            <div class="job-card-top">
+                <span class="category-tag">{{ job.category }}</span>
+                <span class="job-badge {{ job.badge_class }}">
+                    {{ job.badge }}
+                </span>
+            </div>
+
+            <h3>{{ job.title }}</h3>
+
+            <div class="job-location">
+                📍 {{ job.location }} · {{ job.distance }}
+            </div>
+
+            <div class="job-wage">
+                {{ job.wage }}
+                <span>/ {{ job.period }}</span>
+            </div>
+
+            <div class="job-details">
+                <span>👷 {{ job.workers }}</span>
+                <span>🕒 {{ job.shift }}</span>
+            </div>
+
+            <a href="#how-it-works" class="job-link">
+                {{ ui.find_button }} <span>↗</span>
+            </a>
+
+        </article>
+        {% endfor %}
+
+    </div>
+
+</section>
+
+<section class="how-section" id="how-it-works">
+
+    <div class="eyebrow">{{ ui.how_eyebrow }}</div>
+    <h2>{{ ui.how_title }}</h2>
+
+    <div class="steps-grid">
+
+        <div class="step-card">
+            <span>01</span>
+            <h3>{{ ui.step1_title }}</h3>
+            <p>{{ ui.step1_text }}</p>
+        </div>
+
+        <div class="step-card">
+            <span>02</span>
+            <h3>{{ ui.step2_title }}</h3>
+            <p>{{ ui.step2_text }}</p>
+        </div>
+
+        <div class="step-card">
+            <span>03</span>
+            <h3>{{ ui.step3_title }}</h3>
+            <p>{{ ui.step3_text }}</p>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="employer-section" id="employers">
+
+    <div>
+        <div class="eyebrow light-eyebrow">
+            {{ ui.employer_eyebrow }}
+        </div>
+
+        <h2>{{ ui.employer_title }}</h2>
+
+        <p>{{ ui.employer_text }}</p>
+    </div>
+
+    <a href="#jobs" class="employer-button">
+        {{ ui.employer_button }} ↗
+    </a>
+
+</section>
+
+</main>
+
+<footer class="footer">
+
+    <a href="/" class="brand footer-brand">
+        <span class="brand-icon">K</span>
+        <span>KaamSetu<span class="brand-dot">.</span></span>
+    </a>
+
+    <p>{{ ui.footer_text }}</p>
+
+    <span>{{ ui.footer_status }}</span>
+
+</footer>
+
+</body>
+</html>

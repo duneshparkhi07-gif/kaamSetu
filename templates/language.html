@@ -1,0 +1,91 @@
+﻿{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Choose Language | KaamSetu</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body class="language-page">
+
+    <main class="language-shell">
+
+        <a href="/" class="brand language-brand">
+            <span class="brand-icon">K</span>
+            <span>KaamSetu<span class="brand-dot">.</span></span>
+        </a>
+
+        <section class="language-panel">
+
+            <div class="language-welcome">
+                <span>👋</span>
+                <span>WELCOME TO KAAMSETU</span>
+            </div>
+
+            <h1>अपनी भाषा चुनें</h1>
+
+            <p class="language-intro">
+                Choose the language you understand best.
+                अपनी पसंद की भाषा चुनें।
+            </p>
+
+            <div class="language-options">
+
+                <form method="post" action="{% url 'set_language' %}">
+                    {% csrf_token %}
+                    <button type="submit" name="language" value="hi"
+                            class="language-card">
+                        <span class="language-icon">🇮🇳</span>
+                        <span class="language-copy">
+                            <strong>हिन्दी</strong>
+                            <small>हिंदी में आगे बढ़ें</small>
+                        </span>
+                        <span class="language-arrow">→</span>
+                    </button>
+                </form>
+
+                <form method="post" action="{% url 'set_language' %}">
+                    {% csrf_token %}
+                    <button type="submit" name="language" value="mr"
+                            class="language-card">
+                        <span class="language-icon">🌼</span>
+                        <span class="language-copy">
+                            <strong>मराठी</strong>
+                            <small>मराठीत पुढे जा</small>
+                        </span>
+                        <span class="language-arrow">→</span>
+                    </button>
+                </form>
+
+                <form method="post" action="{% url 'set_language' %}">
+                    {% csrf_token %}
+                    <button type="submit" name="language" value="en"
+                            class="language-card">
+                        <span class="language-icon">🌐</span>
+                        <span class="language-copy">
+                            <strong>English</strong>
+                            <small>Continue in English</small>
+                        </span>
+                        <span class="language-arrow">→</span>
+                    </button>
+                </form>
+
+            </div>
+
+            <div class="language-note">
+                🔄 You can change your language later.
+                <br>
+                आप बाद में भी भाषा बदल सकते हैं।
+            </div>
+
+            <div class="language-footer">
+                KaamSetu · रोज़गार का आसान साथी
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>
