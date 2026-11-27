@@ -1,0 +1,60 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Choose Role | KaamSetu</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body class="account-page">
+
+<main class="account-shell">
+
+    <a href="/" class="brand account-brand">
+        <span class="brand-icon">K</span>
+        <span>KaamSetu<span class="brand-dot">.</span></span>
+    </a>
+
+    <section class="account-panel">
+
+        <div class="account-emoji">👋</div>
+
+        <div class="eyebrow">WELCOME TO KAAMSETU</div>
+
+        <h1>{{ ui.role_title }}</h1>
+        <p class="account-description">{{ ui.role_desc }}</p>
+
+        <div class="role-grid">
+
+            <a href="{% url 'register_worker' %}" class="role-card worker-role">
+                <span class="role-emoji">👷</span>
+                <strong>{{ ui.worker_title }}</strong>
+                <small>{{ ui.worker_desc }}</small>
+                <span class="role-arrow">→</span>
+            </a>
+
+            <a href="{% url 'register_employer' %}" class="role-card employer-role">
+                <span class="role-emoji">🏢</span>
+                <strong>{{ ui.employer_title }}</strong>
+                <small>{{ ui.employer_desc }}</small>
+                <span class="role-arrow">→</span>
+            </a>
+
+        </div>
+
+        <a href="{% url 'language_select' %}" class="back-link">
+            🌐 Change language
+        </a>
+
+    
+        <a href="{% url 'login' %}" class="back-link">
+            ?? ???? ?? ???? ??? Login ????
+        </a>
+
+</section>
+
+</main>
+
+</body>
+</html>

@@ -1,4 +1,4 @@
-﻿from django.shortcuts import render, redirect
+from django.shortcuts import render, redirect
 
 
 LANGUAGE_TEXT = {
@@ -168,7 +168,7 @@ LANGUAGE_TEXT = {
 
 def entry(request):
     if request.session.get("language") in LANGUAGE_TEXT:
-        return redirect("home")
+        return redirect("choose_role")
 
     return redirect("language_select")
 
@@ -189,7 +189,7 @@ def set_language(request):
     request.session["language"] = language
     request.session.set_expiry(60 * 60 * 24 * 365)
 
-    return redirect("home")
+    return redirect("choose_role")
 
 
 def home(request):

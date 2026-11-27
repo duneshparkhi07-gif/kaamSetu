@@ -1,0 +1,80 @@
+﻿{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ ui.create_title }} | KaamSetu</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body class="dashboard-page">
+
+<header class="dashboard-navbar">
+    <a href="/" class="brand">
+        <span class="brand-icon">K</span>
+        <span>KaamSetu<span class="brand-dot">.</span></span>
+    </a>
+
+    <a href="{% url 'employer_dashboard' %}" class="back-link">
+        {{ ui.back }}
+    </a>
+</header>
+
+<main class="account-shell">
+
+    <section class="account-panel registration-panel">
+
+        <div class="account-emoji">➕</div>
+
+        <h1>{{ ui.create_title }}</h1>
+
+        <p class="account-description">
+            {{ ui.create_description }}
+        </p>
+
+        <form method="post" class="registration-form">
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <div class="form-errors">{{ form.non_field_errors }}</div>
+            {% endif %}
+
+            {% for field in form %}
+
+                <div class="form-group">
+
+                    <label for="{{ field.id_for_label }}">
+                        {{ field.label }}
+                    </label>
+
+                    {{ field }}
+
+                    {% if field.errors %}
+                        <div class="field-error">
+                            {% for error in field.errors %}
+                                <span>{{ error }}</span>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+
+                </div>
+
+            {% endfor %}
+
+            <button type="submit" class="primary-button form-submit">
+                {{ ui.save_job }}
+            </button>
+
+        </form>
+
+        <a href="{% url 'employer_dashboard' %}" class="back-link">
+            {{ ui.back }}
+        </a>
+
+    </section>
+
+</main>
+
+</body>
+</html>

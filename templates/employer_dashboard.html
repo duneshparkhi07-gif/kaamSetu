@@ -1,0 +1,188 @@
+﻿{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ ui.employer_heading }} | KaamSetu</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body class="dashboard-page">
+
+<header class="dashboard-navbar">
+    <a href="/" class="brand">
+        <span class="brand-icon">K</span>
+        <span>KaamSetu<span class="brand-dot">.</span></span>
+    </a>
+
+    <span class="dashboard-role">🏢 {{ ui.employer_heading }}</span>
+</header>
+
+<main class="dashboard-container">
+
+    <section class="dashboard-welcome">
+        <div>
+            <div class="eyebrow">KAAMSETU EMPLOYER SPACE</div>
+            <h1>{{ ui.hello }}, {{ employer.contact_name }}! 👋</h1>
+            <p>{{ ui.employer_intro }}</p>
+        </div>
+
+        <div class="profile-mini">
+            <span>🏢</span>
+            <div>
+                <strong>{{ employer.business_name }}</strong>
+                <small>📍 {{ employer.area }}</small>
+            </div>
+        </div>
+    </section>
+
+    {% for message in messages %}
+        <div class="dashboard-message">{{ message }}</div>
+    {% endfor %}
+
+    <section class="dashboard-stats">
+
+        <div class="dashboard-stat">
+            <span>📋</span>
+            <strong>{{ job_count }}</strong>
+            <small>{{ ui.job_count }}</small>
+        </div>
+
+        <div class="dashboard-stat">
+            <span>👷</span>
+            <strong>{{ applications_count }}</strong>
+            <small>{{ ui.applications_count }}</small>
+        </div>
+
+        <div class="dashboard-stat">
+            <span>⏳</span>
+            <strong>{{ pending_count }}</strong>
+            <small>{{ ui.pending_count }}</small>
+        </div>
+
+    </section>
+
+    <section class="dashboard-section">
+
+        <div class="dashboard-section-heading">
+            <div>
+                <div class="eyebrow">WORKFORCE MANAGEMENT</div>
+                <h2>📋 {{ ui.my_jobs }}</h2>
+            </div>
+
+            <a href="{% url 'create_job' %}" class="post-job-button">
+                {{ ui.post_job }}
+            </a>
+        </div>
+
+        {% for job in jobs %}
+
+        <article class="employer-job-card">
+
+            <div class="employer-job-heading">
+                <div>
+                    <span class="job-category-label">
+                        {{ job.get_category_display }}
+                    </span>
+                    <h3>{{ job.title }}</h3>
+                    <p>📍 {{ job.area }}</p>
+                </div>
+
+                <span class="application-status {{ job.status|lower }}">
+                    {{ job.get_status_display }}
+                </span>
+            </div>
+
+            <div class="employer-job-info">
+                <span>💰 ₹{{ job.daily_wage }}/day</span>
+                <span>👥 {{ job.workers_required }} {{ ui.worker_count }}</span>
+                <span>📅 {{ job.work_date|date:"d M Y" }}</span>
+                <span>📨 {{ job.applications.all|length }} {{ ui.applications_count }}</span>
+            </div>
+
+            <div class="applicant-section">
+
+                <h4>👷 {{ ui.applicants }}</h4>
+
+                {% for application in job.applications.all %}
+
+                <div class="applicant-card">
+
+                    <div class="applicant-info">
+                        <strong>{{ application.worker.user.first_name }}</strong>
+
+                        <small>
+                            {{ application.worker.get_skill_display }}
+                        </small>
+
+                        <small>📍 {{ application.worker.area }}</small>
+
+                        {% if application.status == "ACCEPTED" %}
+                            <small>📱 {{ application.worker.phone }}</small>
+                        {% endif %}
+                    </div>
+
+                    <div class="applicant-actions">
+
+                        <span class="application-status {{ application.status|lower }}">
+                            {{ application.get_status_display }}
+                        </span>
+
+                        {% if application.status == "PENDING" and job.status == "OPEN" %}
+                        <form method="post" action="{% url 'update_application' application.id %}">
+                            {% csrf_token %}
+                            <input type="hidden" name="status" value="ACCEPTED">
+                            <button type="submit" class="accept-button">
+                                {{ ui.accept }}
+                            </button>
+                        </form>
+
+                        <form method="post" action="{% url 'update_application' application.id %}">
+                            {% csrf_token %}
+                            <input type="hidden" name="status" value="REJECTED">
+                            <button type="submit" class="reject-button">
+                                {{ ui.reject }}
+                            </button>
+                        </form>
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+                {% empty %}
+
+                    <p class="empty-applicants">
+                        {{ ui.no_applications }}
+                    </p>
+
+                {% endfor %}
+
+            </div>
+
+        </article>
+
+        {% empty %}
+
+            <div class="dashboard-empty">
+                <span>🏢</span>
+                <h3>{{ ui.no_jobs }}</h3>
+                <p>Create your first job to find workers.</p>
+                <a href="{% url 'create_job' %}" class="post-job-button">
+                    {{ ui.post_job }}
+                </a>
+            </div>
+
+        {% endfor %}
+
+    </section>
+
+</main>
+
+<footer class="dashboard-footer">
+    KaamSetu · {{ ui.employer_heading }} · Made for everyone ❤️
+</footer>
+
+</body>
+</html>

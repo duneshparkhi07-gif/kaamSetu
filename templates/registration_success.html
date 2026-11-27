@@ -1,0 +1,47 @@
+﻿{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Successful | KaamSetu</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body class="account-page">
+
+<main class="account-shell">
+
+    <a href="/" class="brand account-brand">
+        <span class="brand-icon">K</span>
+        <span>KaamSetu<span class="brand-dot">.</span></span>
+    </a>
+
+    <section class="account-panel success-panel">
+
+        <div class="success-emoji">🎉</div>
+
+        <div class="eyebrow">KAAMSETU REGISTRATION</div>
+
+        <h1>{{ ui.success_title }}</h1>
+
+        <h2>{{ name }}</h2>
+
+        <p class="account-description">
+            {{ success_message }}
+        </p>
+
+        <div class="demo-notice">
+            ℹ️ {{ ui.success_note }}
+        </div>
+
+        <a href="{% url dashboard_url %}" class="primary-button form-submit">
+            {{ ui.continue }} →
+        </a>
+
+    </section>
+
+</main>
+
+</body>
+</html>

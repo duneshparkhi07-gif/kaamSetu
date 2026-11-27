@@ -872,3 +872,737 @@ a {
     }
 }
 
+
+/* =================================
+   KAAMSETU REGISTRATION SYSTEM
+================================= */
+
+.account-page {
+    min-height: 100vh;
+    background: #f3f8f6;
+}
+
+.account-shell {
+    max-width: 760px;
+    margin: auto;
+    padding: 35px 20px 55px;
+}
+
+.account-brand {
+    width: fit-content;
+    margin: 0 auto 28px;
+}
+
+.account-panel {
+    background: white;
+    border: 1px solid #e5ece9;
+    border-radius: 22px;
+    padding: 42px;
+    text-align: center;
+    box-shadow: 0 18px 45px #173c3d0b;
+}
+
+.account-emoji {
+    font-size: 42px;
+    margin-bottom: 12px;
+}
+
+.account-panel h1 {
+    font-size: clamp(27px, 5vw, 36px);
+    letter-spacing: -1px;
+    margin-top: 15px;
+    color: #172a3d;
+}
+
+.account-description {
+    color: #728093;
+    font-size: 14px;
+    line-height: 1.8;
+    margin: 10px auto 28px;
+    max-width: 500px;
+}
+
+.role-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 30px;
+}
+
+.role-card {
+    min-height: 215px;
+    border: 1.5px solid #e5ece9;
+    border-radius: 16px;
+    padding: 22px 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 11px;
+    position: relative;
+    transition: 0.2s ease;
+}
+
+.role-card:hover {
+    transform: translateY(-4px);
+    border-color: #087e69;
+    background: #f5faf8;
+}
+
+.role-emoji {
+    font-size: 49px;
+}
+
+.role-card strong {
+    font-size: 19px;
+    color: #172a3d;
+}
+
+.role-card small {
+    color: #728093;
+    font-size: 12px;
+}
+
+.role-arrow {
+    font-size: 23px;
+    color: #087e69;
+}
+
+.back-link {
+    display: inline-block;
+    margin-top: 25px;
+    color: #087e69;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
+.registration-panel {
+    text-align: left;
+}
+
+.registration-panel .account-emoji,
+.registration-panel h1,
+.registration-panel > .account-description {
+    text-align: center;
+}
+
+.registration-form {
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.form-group label {
+    font-size: 13px;
+    font-weight: 700;
+    color: #33475b;
+}
+
+.form-control {
+    width: 100%;
+    min-height: 49px;
+    padding: 12px 14px;
+    border: 1px solid #dce6e2;
+    background: #fbfdfc;
+    border-radius: 9px;
+    outline: none;
+    font-family: inherit;
+    font-size: 14px;
+    color: #172a3d;
+}
+
+.form-control:focus {
+    border-color: #087e69;
+    box-shadow: 0 0 0 3px #087e6915;
+}
+
+.form-control option {
+    padding: 10px;
+}
+
+.demo-notice {
+    background: #fff8e8;
+    color: #81602a;
+    border: 1px solid #f1e5c8;
+    padding: 13px;
+    border-radius: 9px;
+    font-size: 12px;
+    line-height: 1.7;
+    margin-bottom: 22px;
+}
+
+.form-errors,
+.field-error {
+    color: #bd3434;
+    font-size: 12px;
+}
+
+.field-error {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.form-submit {
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    width: 100%;
+    min-height: 52px;
+    margin-top: 8px;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.success-panel {
+    text-align: center;
+    padding-top: 55px;
+    padding-bottom: 55px;
+}
+
+.success-emoji {
+    font-size: 70px;
+    margin-bottom: 15px;
+}
+
+.success-panel h2 {
+    color: #087e69;
+    font-size: 21px;
+    margin-top: 15px;
+}
+
+.success-panel .form-submit {
+    display: flex;
+    text-decoration: none;
+}
+
+@media (max-width: 600px) {
+    .account-shell {
+        padding: 20px 14px 35px;
+    }
+
+    .account-panel {
+        padding: 28px 19px;
+        border-radius: 16px;
+    }
+
+    .role-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .role-card {
+        min-height: 155px;
+    }
+
+    .registration-panel {
+        padding: 27px 17px;
+    }
+
+    .account-panel h1 {
+        font-size: 27px;
+    }
+}
+
+
+/* =================================
+   KAAMSETU USER DASHBOARDS
+================================= */
+
+.dashboard-page {
+    min-height: 100vh;
+    background: #f5f8f7;
+}
+
+.dashboard-navbar {
+    background: white;
+    min-height: 75px;
+    padding: 14px max(25px, calc((100% - 1150px) / 2));
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    border-bottom: 1px solid #e6ecea;
+}
+
+.dashboard-role {
+    font-size: 12px;
+    font-weight: 700;
+    color: #087e69;
+}
+
+.dashboard-container {
+    max-width: 1150px;
+    margin: auto;
+    padding: 35px 25px 70px;
+}
+
+.dashboard-welcome {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 22px;
+    margin-bottom: 30px;
+}
+
+.dashboard-welcome h1 {
+    font-size: clamp(25px, 4vw, 36px);
+    letter-spacing: -1px;
+    margin-top: 12px;
+}
+
+.dashboard-welcome p {
+    font-size: 13px;
+    color: #728093;
+    margin-top: 6px;
+}
+
+.profile-mini {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: white;
+    padding: 15px;
+    border: 1px solid #e6ecea;
+    border-radius: 12px;
+}
+
+.profile-mini > span {
+    font-size: 30px;
+}
+
+.profile-mini div {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.profile-mini strong {
+    font-size: 12px;
+}
+
+.profile-mini small {
+    font-size: 10px;
+    color: #728093;
+}
+
+.dashboard-section {
+    margin-top: 38px;
+}
+
+.dashboard-section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.dashboard-section-heading h2 {
+    font-size: 23px;
+    margin-top: 7px;
+}
+
+.dashboard-count {
+    padding: 8px 12px;
+    border-radius: 30px;
+    color: #087e69;
+    background: #e9f5f0;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.dashboard-job-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 17px;
+}
+
+.dashboard-job-card,
+.employer-job-card {
+    background: white;
+    border: 1px solid #e5ece9;
+    border-radius: 14px;
+    padding: 22px;
+}
+
+.dashboard-job-card h3,
+.employer-job-card h3 {
+    font-size: 17px;
+    margin-top: 13px;
+}
+
+.dashboard-job-card > p,
+.employer-job-heading p {
+    color: #728093;
+    font-size: 11px;
+    margin-top: 8px;
+}
+
+.job-category-label {
+    color: #087e69;
+    background: #e9f5f0;
+    border-radius: 5px;
+    display: inline-block;
+    padding: 6px 9px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.dashboard-wage {
+    margin-top: 17px;
+    font-size: 25px;
+    font-weight: 800;
+    color: #087e69;
+}
+
+.dashboard-wage small {
+    font-size: 10px;
+    font-weight: 500;
+    color: #728093;
+}
+
+.job-extra {
+    padding: 7px 0;
+    border-top: 1px solid #edf1ef;
+    color: #65758a;
+    font-size: 11px;
+}
+
+.dashboard-action-button,
+.post-job-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    background: #087e69;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    min-height: 43px;
+    padding: 11px 15px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.dashboard-action-button {
+    width: 100%;
+    margin-top: 15px;
+}
+
+.dashboard-action-button:hover,
+.post-job-button:hover,
+.accept-button:hover {
+    background: #076a58;
+}
+
+.dashboard-empty {
+    background: white;
+    border: 1px dashed #cddbd5;
+    border-radius: 13px;
+    padding: 35px 20px;
+    text-align: center;
+    color: #728093;
+    grid-column: 1 / -1;
+}
+
+.dashboard-empty > span {
+    font-size: 35px;
+}
+
+.dashboard-empty h3 {
+    color: #34475b;
+    margin: 10px 0;
+    font-size: 16px;
+}
+
+.dashboard-empty .post-job-button {
+    margin-top: 17px;
+}
+
+.application-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.application-card,
+.applicant-card {
+    background: white;
+    border: 1px solid #e5ece9;
+    border-radius: 11px;
+    padding: 17px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 18px;
+}
+
+.application-card strong,
+.applicant-info strong {
+    font-size: 13px;
+}
+
+.application-card p,
+.application-card small,
+.applicant-info small {
+    display: block;
+    color: #728093;
+    font-size: 10px;
+    margin-top: 6px;
+}
+
+.application-status {
+    display: inline-block;
+    border-radius: 20px;
+    padding: 7px 10px;
+    font-size: 10px;
+    font-weight: 700;
+    background: #edf1f5;
+    color: #596b7d;
+    white-space: nowrap;
+}
+
+.application-status.pending {
+    background: #fff5dc;
+    color: #946c21;
+}
+
+.application-status.accepted {
+    background: #e4f6ed;
+    color: #187a4a;
+}
+
+.application-status.rejected,
+.application-status.closed {
+    background: #ffeded;
+    color: #aa4444;
+}
+
+.application-status.filled {
+    background: #e4f6ed;
+    color: #187a4a;
+}
+
+.employer-job-card {
+    margin-bottom: 18px;
+}
+
+.employer-job-heading {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    align-items: start;
+}
+
+.employer-job-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 17px 0;
+    margin-top: 17px;
+    border-top: 1px solid #edf1ef;
+    color: #65758a;
+    font-size: 11px;
+}
+
+.applicant-section {
+    border-top: 1px solid #edf1ef;
+    padding-top: 16px;
+}
+
+.applicant-section h4 {
+    margin-bottom: 12px;
+    font-size: 13px;
+}
+
+.applicant-card {
+    margin-top: 10px;
+}
+
+.applicant-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.applicant-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 8px;
+}
+
+.applicant-actions form {
+    margin: 0;
+}
+
+.accept-button,
+.reject-button {
+    padding: 9px 11px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    color: white;
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: 700;
+    background: #087e69;
+}
+
+.reject-button {
+    background: #a74c4c;
+}
+
+.reject-button:hover {
+    background: #853737;
+}
+
+.empty-applicants {
+    padding: 15px;
+    background: #f7faf8;
+    border-radius: 8px;
+    color: #728093;
+    font-size: 12px;
+}
+
+.dashboard-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.dashboard-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    border: 1px solid #e5ece9;
+    background: white;
+    border-radius: 12px;
+    padding: 19px;
+}
+
+.dashboard-stat > span {
+    font-size: 22px;
+}
+
+.dashboard-stat strong {
+    font-size: 26px;
+    color: #087e69;
+}
+
+.dashboard-stat small {
+    color: #728093;
+    font-size: 11px;
+}
+
+.dashboard-message {
+    background: #e9f5f0;
+    color: #17664e;
+    border: 1px solid #cce9db;
+    padding: 13px 16px;
+    border-radius: 9px;
+    margin-bottom: 12px;
+    font-size: 12px;
+}
+
+.dashboard-footer {
+    border-top: 1px solid #e5ece9;
+    background: white;
+    color: #728093;
+    text-align: center;
+    padding: 22px;
+    font-size: 11px;
+}
+
+@media (max-width: 850px) {
+    .dashboard-job-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .dashboard-navbar {
+        padding: 13px 16px;
+        flex-wrap: wrap;
+    }
+
+    .dashboard-container {
+        padding: 25px 15px 45px;
+    }
+
+    .dashboard-welcome {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .dashboard-job-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .dashboard-stats {
+        gap: 8px;
+    }
+
+    .dashboard-stat {
+        padding: 12px;
+    }
+
+    .dashboard-stat strong {
+        font-size: 21px;
+    }
+
+    .dashboard-stat small {
+        font-size: 9px;
+    }
+
+    .employer-job-heading {
+        flex-direction: column;
+    }
+
+    .applicant-card {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .applicant-actions {
+        justify-content: flex-start;
+    }
+}
+
+
+.dashboard-logout {
+    background: #fff0ed;
+    color: #a4483d;
+    border: 1px solid #f3d7d1;
+    border-radius: 8px;
+    padding: 9px 13px;
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: 700;
+    font-family: inherit;
+}
+
+.dashboard-logout:hover {
+    background: #fce1dc;
+}
+

@@ -1,0 +1,75 @@
+﻿{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ page_title }} | KaamSetu</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body class="account-page">
+
+<main class="account-shell">
+
+    <a href="/" class="brand account-brand">
+        <span class="brand-icon">K</span>
+        <span>KaamSetu<span class="brand-dot">.</span></span>
+    </a>
+
+    <section class="account-panel registration-panel">
+
+        <div class="account-emoji">📝</div>
+
+        <h1>{{ page_title }}</h1>
+        <p class="account-description">{{ page_description }}</p>
+
+        <div class="demo-notice">
+            ℹ️ {{ ui.demo_notice }}
+        </div>
+
+        <form method="post" class="registration-form">
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <div class="form-errors">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            {% for field in form %}
+                <div class="form-group">
+
+                    <label for="{{ field.id_for_label }}">
+                        {{ field.label }}
+                    </label>
+
+                    {{ field }}
+
+                    {% if field.errors %}
+                        <div class="field-error">
+                            {% for error in field.errors %}
+                                <span>{{ error }}</span>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+
+                </div>
+            {% endfor %}
+
+            <button type="submit" class="primary-button form-submit">
+                {{ ui.submit }}
+            </button>
+
+        </form>
+
+        <a href="{% url 'choose_role' %}" class="back-link">
+            {{ ui.back }}
+        </a>
+
+    </section>
+
+</main>
+
+</body>
+</html>

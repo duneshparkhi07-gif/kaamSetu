@@ -1,0 +1,139 @@
+﻿{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ ui.worker_heading }} | KaamSetu</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body class="dashboard-page">
+
+<header class="dashboard-navbar">
+    <a href="/" class="brand">
+        <span class="brand-icon">K</span>
+        <span>KaamSetu<span class="brand-dot">.</span></span>
+    </a>
+
+    <span class="dashboard-role">👷 {{ ui.worker_heading }}</span>
+</header>
+
+<main class="dashboard-container">
+
+    <section class="dashboard-welcome">
+        <div>
+            <div class="eyebrow">KAAMSETU WORKER SPACE</div>
+            <h1>{{ ui.hello }}, {{ worker.user.first_name }}! 👋</h1>
+            <p>{{ ui.dashboard_intro }}</p>
+        </div>
+
+        <div class="profile-mini">
+            <span>👷</span>
+            <div>
+                <strong>{{ worker.get_skill_display }}</strong>
+                <small>📍 {{ worker.area }}</small>
+            </div>
+        </div>
+    </section>
+
+    {% for message in messages %}
+        <div class="dashboard-message">{{ message }}</div>
+    {% endfor %}
+
+    <section class="dashboard-section">
+        <div class="dashboard-section-heading">
+            <div>
+                <div class="eyebrow">FIND YOUR NEXT OPPORTUNITY</div>
+                <h2>🔍 {{ ui.available_jobs }}</h2>
+            </div>
+            <span class="dashboard-count">{{ jobs|length }} jobs</span>
+        </div>
+
+        <div class="dashboard-job-grid">
+
+            {% for job in jobs %}
+            <article class="dashboard-job-card">
+
+                <span class="job-category-label">
+                    {{ job.get_category_display }}
+                </span>
+
+                <h3>{{ job.title }}</h3>
+
+                <p>📍 {{ job.area }}</p>
+
+                <div class="dashboard-wage">
+                    ₹{{ job.daily_wage }}
+                    <small>/ {{ ui.wage }}</small>
+                </div>
+
+                <div class="job-extra">
+                    👥 {{ job.workers_required }} {{ ui.worker_count }}
+                </div>
+
+                <div class="job-extra">
+                    📅 {{ job.work_date|date:"d M Y" }}
+                </div>
+
+                <div class="job-extra">
+                    🏢 {{ job.employer.business_name }}
+                </div>
+
+                <form method="post" action="{% url 'apply_job' job.id %}">
+                    {% csrf_token %}
+                    <button type="submit" class="dashboard-action-button">
+                        {{ ui.apply }}
+                    </button>
+                </form>
+
+            </article>
+
+            {% empty %}
+                <div class="dashboard-empty">
+                    <span>🔍</span>
+                    <h3>{{ ui.no_jobs }}</h3>
+                </div>
+            {% endfor %}
+
+        </div>
+    </section>
+
+    <section class="dashboard-section">
+        <div class="eyebrow">YOUR ACTIVITY</div>
+        <h2>📋 {{ ui.my_applications }}</h2>
+
+        <div class="application-list">
+
+            {% for application in applications %}
+            <div class="application-card">
+
+                <div>
+                    <strong>{{ application.job.title }}</strong>
+                    <p>📍 {{ application.job.area }}</p>
+                    <small>📅 {{ application.applied_at|date:"d M Y" }}</small>
+                </div>
+
+                <span class="application-status {{ application.status|lower }}">
+                    {{ application.get_status_display }}
+                </span>
+
+            </div>
+
+            {% empty %}
+                <div class="dashboard-empty">
+                    {{ ui.no_applications }}
+                </div>
+            {% endfor %}
+
+        </div>
+    </section>
+
+</main>
+
+<footer class="dashboard-footer">
+    KaamSetu · {{ ui.worker_heading }} · Made for everyone ❤️
+</footer>
+
+</body>
+</html>
